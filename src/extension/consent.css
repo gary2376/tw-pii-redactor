@@ -1,0 +1,10 @@
+dialog.consent { box-sizing: border-box; width: min(30rem, calc(100vw - 1rem)); max-height: calc(100vh - 1rem); overflow: auto; padding: 1rem; border: 1px solid #8a9995; border-radius: 10px; color-scheme: light dark; background: Canvas; color: CanvasText; line-height: 1.6; }
+dialog.consent::backdrop { background: rgba(5, 12, 10, 0.75); }
+dialog.consent h2 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+dialog.consent p, dialog.consent ul { margin: 0.4rem 0; }
+dialog.consent ul { padding-left: 1.2rem; }
+.consent-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.consent-actions button { font: inherit; padding: 0.45rem 0.8rem; border-radius: 8px; border: 1px solid #8a9995; background: transparent; color: inherit; cursor: pointer; }
+.consent-actions .consent-agree { background: #0f6b63; border-color: #0f6b63; color: #fff; }
+/* 彈窗的高度由內容決定，對話框開著時要先撐開 */
+body:has(> dialog.consent) { min-height: 560px; }

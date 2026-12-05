@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="個資在你的瀏覽器裡打碼，不上傳，別人看不到。貼上文字或放入截圖，本機處理。"
+    />
+    <link rel="icon" href="data:,">
+    <title>你看不到｜本機個資打碼</title>
+    <!-- Content-Security-Policy 由 vite.config.ts 僅在正式建置時注入，避免阻斷開發模式 HMR。 -->
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell title-row">
+        <div>
+          <h1>你看不到</h1>
+          <p>個資在你的瀏覽器裡打碼，不上傳，別人看不到。</p>
+        </div>
+        <span class="privacy-badge">本機處理</span>
+      </div>
+    </header>
+
+    <main class="shell tool-shell">
+      <div id="update-notice" class="update-notice" role="status" hidden>
+        <span>有新版本可用。重新載入會清除目前的圖片與框，處理完再按即可。</span>
+        <button id="update-reload" class="secondary-button" type="button">重新載入</button>
+      </div>
+      <div class="tabs" role="tablist" aria-label="遮蔽工具">
+        <button
+          id="text-tab"
+          class="tab"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="text-panel"
+          tabindex="0"
+        >文字遮蔽</button>
+        <button
+          id="image-tab"
+          class="tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="image-panel"
+          tabindex="-1"
+        >圖片打碼</button>
+      </div>
+
+      <section id="text-panel" class="tool-panel" role="tabpanel" aria-labelledby="text-tab">
+        <div class="text-grid">
+          <section class="work-section" aria-labelledby="text-input-heading">
+            <div class="section-heading">
+              <div>
+                <h2 id="text-input-heading">原始文字</h2>
+                <p>貼上後會自動偵測。</p>
+              </div>
+              <span id="text-count" class="measure">0 字</span>
+            </div>
+            <label class="field-label" for="source-text">要檢查的文字</label>
+            <textarea
+              id="source-text"
+              rows="12"
+              autocomplete="off"
+              spellcheck="false"
+              aria-describedby="text-input-help"
+              placeholder="在這裡貼上需要檢查的文字"
+            ></textarea>
+            <p id="text-input-help" class="field-help">偵測會在停止輸入片刻後開始，大段文字會在背景處理。</p>
+            <div class="manual-row">
+              <label class="inline-label" for="manual-category">類別</label>
+              <select id="manual-category">
+                <option value="name">姓名</option>
+                <option value="address">地址</option>
+                <option value="bankAccount">帳號或卡號</option>
+                <option value="phone">電話</option>
+                <option value="other" selected>其他</option>
+              </select>
+              <button id="mask-selection" class="secondary-button" type="button" disabled aria-describedby="manual-hint manual-message">遮蔽選取文字</button>
+              <p id="manual-hint" class="field-help">偵測不到的內容，選取後按「遮蔽選取文字」補上。</p>
+            </div>
+            <p id="manual-message" class="field-help" role="status"></p>
+
+            <div id="text-empty" class="empty-state">
+              <p>貼上文字後，這裡會列出可逐項確認的偵測結果。</p>
+              <button id="insert-sample" class="secondary-button" type="button">貼入合成範例</button>
+            </div>
+          </section>
+
+          <section class="work-section result-section" aria-labelledby="text-result-heading">
+            <div class="section-heading">
+              <div>
+                <h2 id="text-result-heading">偵測與遮蔽結果</h2>
+                <p id="detection-summary">尚未輸入文字</p>
+              </div>
+              <span id="detection-state" class="status-pill">等待輸入</span>
+            </div>
+
+            <fieldset id="mask-style-fields" class="mask-style" disabled>
+              <legend>遮蔽樣式</legend>
+              <label><input type="radio" name="mask-style" value="tag" checked /> 類型標記，例如 [手機號碼]</label>
+              <label><input type="radio" name="mask-style" value="block" /> 實心方塊，保留字元數</label>
+            </fieldset>
+
+            <div id="detection-results" class="detection-results" aria-label="個資偵測結果"></div>
+
+            <label class="field-label" for="masked-preview">遮蔽後文字預覽</label>
+            <textarea id="masked-preview" rows="9" readonly></textarea>
+
+            <div class="action-row">
+              <button id="copy-masked" class="primary-button" type="button" disabled>複製遮蔽後文字</button>
+              <button id="undo-text" class="secondary-button" type="button" disabled>復原上一步</button>
+              <button id="redo-text" class="secondary-button" type="button" disabled>重做</button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="image-panel" class="tool-panel" role="tabpanel" aria-labelledby="image-tab" hidden>
+        <div class="image-intro">
+          <div>
+            <h2>圖片個資打碼</h2>
+            <p>加入圖片後會自動偵測，再逐框取消、刪除或手動補框。</p>
+          </div>
+          <span class="manual-notice">需逐框確認</span>
+        </div>
+
+        <div
+          id="drop-zone"
+          class="drop-zone"
+          data-empty="true"
+        >
+          <label class="file-label" for="image-file">選擇圖片</label>
+          <input id="image-file" type="file" accept="image/*" multiple />
+          <p>或把圖片拖放到這裡，也可以直接貼上（Ctrl／Cmd＋V）。可一次加入多張，會依序自動偵測；只會在本機讀取。</p>
+        </div>
+
+        <p id="image-message" class="inline-message" role="status"></p>
+
+        <section id="image-queue-region" class="queue-region" aria-labelledby="queue-heading" hidden>
+          <h3 id="queue-heading">圖片清單</h3>
+          <ol id="image-queue" class="image-queue"></ol>
+          <p id="zip-review" class="field-help" role="status"></p>
+          <button id="download-all" class="secondary-button" type="button" aria-describedby="download-all-help" disabled>全部下載（zip）</button>
+          <p id="download-all-help" class="field-help">把已有打碼框的圖片一次打包成 PNG zip；沒有打碼框或尚未處理的圖片不會放進去。</p>
+        </section>
+
+        <div id="image-workspace" class="image-workspace" hidden>
+          <div class="image-toolbar">
+            <button id="auto-detect-image" class="primary-button" type="button" disabled>重新偵測個資</button>
+            <label><input id="cover-all-text" type="checkbox" /> 證件模式：整張圖文字區全遮</label>
+            <div class="toolbar-help">
+              <details class="toolbar-details">
+                <summary>說明</summary>
+                <p class="field-help">首次使用會載入同源模型；自動框只是建議，下載前請逐框確認。重新偵測只換掉自動框，手動框會保留。聊天暱稱與顯示名稱不會自動遮，請手動畫框遮蔽。</p>
+              </details>
+            </div>
+          </div>
+
+          <section class="work-section" aria-labelledby="original-image-heading">
+            <div class="section-heading">
+              <h3 id="original-image-heading">原圖與打碼框</h3>
+              <span id="box-count" class="measure">0 個框</span>
+            </div>
+            <div id="drawing-stage" class="drawing-stage" role="group" tabindex="0" aria-label="圖片打碼畫布。可用指標拖曳畫框，鍵盤使用者可用下方按鈕與座標欄位操作。">
+              <canvas id="source-canvas"></canvas>
+              <canvas id="overlay-canvas"></canvas>
+            </div>
+            <p class="field-help">拖曳新增框；點選已有框後可調整數值或刪除。</p>
+
+            <div class="box-toolbar">
+              <button id="add-box" class="secondary-button" type="button">新增置中打碼框</button>
+              <button id="delete-box" class="secondary-button danger-button" type="button" disabled>刪除所選框</button>
+              <button id="undo-image" class="secondary-button" type="button" disabled>復原上一步</button>
+              <button id="redo-image" class="secondary-button" type="button" disabled>重做</button>
+            </div>
+
+            <div class="box-list-region">
+              <h4 id="box-list-heading">已有打碼框</h4>
+              <p id="box-list-help" class="field-help">自動框可取消；選取任一框後可修改原圖座標或刪除。</p>
+              <ol id="box-list" class="box-list" aria-labelledby="box-list-heading" aria-describedby="box-list-help"></ol>
+            </div>
+
+            <fieldset id="box-fields" class="box-fields" disabled>
+              <legend>所選框位置（原圖像素）</legend>
+              <label>X <input id="box-x" type="number" min="0" step="1" /></label>
+              <label>Y <input id="box-y" type="number" min="0" step="1" /></label>
+              <label>寬度 <input id="box-width" type="number" min="1" step="1" /></label>
+              <label>高度 <input id="box-height" type="number" min="1" step="1" /></label>
+            </fieldset>
+          </section>
+
+          <section class="work-section" aria-labelledby="preview-image-heading">
+            <div class="section-heading">
+              <h3 id="preview-image-heading">打碼預覽</h3>
+            </div>
+            <div class="preview-stage">
+              <canvas id="preview-canvas" aria-label="已套用黑色打碼框的圖片預覽"></canvas>
+            </div>
+            <p id="preview-hint" class="field-help">自動偵測不保證找全。下載前請放大檢查；漏掉的內容用手動畫框補上。</p>
+
+            <label class="field-label" for="output-format">下載格式</label>
+            <select id="output-format">
+              <option value="image/png">PNG（建議）</option>
+            </select>
+            <p class="field-help">下載檔會以新點陣圖重新編碼，不保留原檔 metadata 或文字層。</p>
+            <p id="export-review" class="field-help" role="status"></p>
+            <button id="download-image" class="primary-button" type="button" aria-describedby="download-help" disabled>下載已打碼圖片</button>
+            <p id="download-help" class="field-help">還沒有打碼框；請先重新偵測，或在圖上手動畫框，再下載。</p>
+          </section>
+        </div>
+      </section>
+
+      <dialog id="export-confirm" class="export-confirm" aria-labelledby="export-confirm-title" aria-describedby="export-confirm-description export-confirm-warning">
+        <h2 id="export-confirm-title">複製或下載前，請再確認一次</h2>
+        <p id="export-confirm-description">自動偵測可能漏掉。請看過預覽，確認姓名、地址、卡號、證件與人臉都已遮住，沒有個資會被分享出去。</p>
+        <p id="export-confirm-warning" hidden></p>
+        <div class="action-row">
+          <button id="export-confirm-yes" class="primary-button" type="button">我已檢查，沒有個資外洩</button>
+          <button id="export-confirm-no" class="secondary-button" type="button">返回再檢查</button>
+        </div>
+      </dialog>
+
+      <div id="live-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-content">
+        <p><strong>隱私：</strong>資料只在這個瀏覽器處理，不會上傳。</p>
+        <p><strong>限制：</strong>自動偵測可能漏掉，分享前請逐項確認；漏掉的文字可選取後手動遮蔽，圖片可手動畫框。</p>
+        <p><strong>版本：</strong><span id="app-version">讀取中</span></p>
+        <p><a href="/THIRD_PARTY_NOTICES.txt">第三方授權聲明</a></p>
+      </div>
+    </footer>
+
+    <script type="module" src="/main.ts"></script>
+  </body>
+</html>

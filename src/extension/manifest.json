@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "你看不到｜本機個資打碼",
+  "short_name": "你看不到",
+  "version": "0.1.0",
+  "description": "分享或貼給 AI 之前，在自己的電腦上遮掉個資。不上傳。",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "scripting", "contextMenus", "sidePanel", "storage"],
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "你看不到" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "side_panel": { "default_path": "workspace.html" },
+  "commands": {
+    "mask-selection": { "suggested_key": { "default": "Alt+Shift+M" }, "description": "遮蔽選取文字或目前輸入框" },
+    "capture-tab": { "suggested_key": { "default": "Alt+Shift+S" }, "description": "截取目前畫面打碼" }
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' blob: data:; style-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  }
+}

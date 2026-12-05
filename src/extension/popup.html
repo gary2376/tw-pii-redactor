@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <title>你看不到</title>
+  </head>
+  <body>
+    <main inert>
+      <header><h1>你看不到</h1><span>本機處理，不上傳</span></header>
+      <button id="capture" class="primary" type="button">截取目前畫面打碼</button>
+      <label for="quick-text">快速遮蔽文字（也可直接貼上圖片）</label>
+      <textarea id="quick-text" rows="4" autocomplete="off" spellcheck="false" placeholder="貼上要分享的文字"></textarea>
+      <p id="status" role="status"></p>
+      <div id="result" hidden>
+        <textarea id="quick-masked" rows="4" readonly aria-label="遮蔽後文字"></textarea>
+        <p class="note">自動偵測可能漏掉姓名、地址等，複製前請看過。</p>
+        <button id="copy" class="primary" type="button">複製</button>
+      </div>
+      <div class="row">
+        <button id="side-panel" type="button">開啟側邊欄</button>
+        <button id="workspace" type="button">圖片／完整工作區</button>
+      </div>
+      <p class="note">網頁上選取文字後按右鍵，或按 Alt＋Shift＋M，可直接跳出遮蔽小卡片。</p>
+      <button id="revoke-consent" type="button">撤回同意</button>
+    </main>
+    <script type="module" src="/popup.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+# Python / 環境
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+# 私人資料：規劃文件、個資、備份、發文稿（不可 git add -f）
+local/
+*.bundle
+.DS_Store
+# Node
+node_modules/
+dist/
+dist-extension/
+# 測試用真實截圖、個資（只放 local/）
+*.local.png
+*.local.jpg
+# 大型模型與 wasm：不進版控，用 npm run assets 依 models/MANIFEST.md 下載並驗證 SHA-256
+public/models/
+public/ort/
+*.download
+.vitest/
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
+
+# 公開 repo 只放使用本專案必備的檔案；開發紀錄、測試與量測只留本機
+AGENTS.md
+CLAUDE.md
+.env.example
+/data/
+/tests/
+/evals/
+/docs/*
+!/docs/diagrams/
+/docs/diagrams/*
+!/docs/diagrams/web-text.png
+!/docs/diagrams/web-image.png
+/scripts/*
+!/scripts/fetch-assets.ts
+!/scripts/download-asset.ts
+/src/README.md
+.ignore

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "paths": [
+    "public/models/ppocrv6-tiny/det.ort",
+    "public/models/ppocrv6-tiny/rec.ort",
+    "public/models/ppocrv6-tiny/dict.txt",
+    "public/ort/ort-wasm-simd-threaded.wasm",
+    "public/ort/ort-wasm-simd-threaded.mjs",
+    "public/models/face-yunet/face_detection_yunet_2023mar.onnx"
+  ]
+}

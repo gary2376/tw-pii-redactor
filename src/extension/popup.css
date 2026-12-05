@@ -1,0 +1,21 @@
+:root { color-scheme: light dark; --page: #fff; --muted: #53615e; --text: #17201e; --border: #bdc9c5; --soft: #eef2f0; font: 14px/1.5 "PingFang TC", "Noto Sans TC", system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --page: #18201e; --muted: #b5c2be; --text: #edf3f1; --border: #3a4a46; --soft: #222c29; } }
+* { box-sizing: border-box; }
+body { width: 340px; margin: 0; background: var(--page); color: var(--text); }
+main { display: flex; flex-direction: column; gap: 8px; padding: 14px; }
+header { display: flex; justify-content: space-between; align-items: baseline; }
+h1 { margin: 0; font-size: 17px; }
+header span, .note { color: var(--muted); font-size: 12px; }
+p { margin: 0; }
+button, textarea { font: inherit; border-radius: 8px; border: 1px solid var(--border); background: var(--page); color: var(--text); }
+button { padding: 7px 12px; cursor: pointer; }
+button.primary { background: #0f6b63; border-color: #0f6b63; color: #fff; }
+button[data-armed] { background: #835b00; border-color: #835b00; color: #fff; }
+button:focus-visible, textarea:focus-visible { outline: 3px solid #007f73; outline-offset: 2px; }
+textarea { width: 100%; padding: 8px; resize: vertical; }
+textarea[readonly] { background: var(--soft); }
+#result { display: flex; flex-direction: column; gap: 6px; }
+#result[hidden] { display: none; }
+.row { display: flex; gap: 8px; }
+.row button { flex: 1; }
+#revoke-consent { align-self: flex-start; padding: 4px 8px; font-size: 12px; }
