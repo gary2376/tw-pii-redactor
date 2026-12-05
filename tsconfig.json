@@ -5,5 +5,5 @@
     "allowImportingTsExtensions": true,
     "lib": ["ES2022", "DOM", "DOM.Iterable"], "types": ["node", "chrome"], "noEmit": true
   },
-  "include": ["web", "extension", "shared", "tests", "evals"]
+  "include": ["web", "extension", "app/js", "app/vite.config.ts", "shared", "tests", "evals"]
 }

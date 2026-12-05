@@ -49,4 +49,8 @@ CLAUDE.md
 /extension/docs/
 /app/docs/
 /app/build/
+/app/tests/
+# 由 npm run build:app 產生
+/app/Resources/pii.js
+xcuserdata/
 .ignore
