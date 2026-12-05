@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
-import { sha256Of } from '../../build/asset-manifest.ts';
+import { sha256Of } from '../../shared/build/asset-manifest.ts';
 import { buildPrecacheManifest, renderServiceWorker, type BuiltFile, type PrecacheManifest } from './precache.ts';
 
 function walk(directory: string): string[] {

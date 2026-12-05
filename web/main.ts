@@ -1,10 +1,10 @@
-import '../ui/styles.css';
-import { requiredElement } from '../ui/dom.ts';
-import { initImageTool } from '../ui/image-tool.ts';
+import '../shared/ui/styles.css';
+import { requiredElement } from '../shared/ui/dom.ts';
+import { initImageTool } from '../shared/ui/image-tool.ts';
 import { registerServiceWorker } from './register-service-worker.ts';
-import { initShortcuts } from '../ui/shortcuts.ts';
-import { initTabs } from '../ui/tabs.ts';
-import { initTextTool } from '../ui/text-tool.ts';
+import { initShortcuts } from '../shared/ui/shortcuts.ts';
+import { initTabs } from '../shared/ui/tabs.ts';
+import { initTextTool } from '../shared/ui/text-tool.ts';
 
 const liveStatus = requiredElement<HTMLDivElement>('#live-status');
 const announce = (message: string): void => {

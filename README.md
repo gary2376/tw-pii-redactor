@@ -48,4 +48,4 @@ npm run build             # 正式版輸出到 dist/，部署在網站根目錄
 
 ## 授權
 
-程式碼採 [MIT 授權](LICENSE)。第三方模型與套件各依其授權，見 [`models/MANIFEST.md`](models/MANIFEST.md) 與 [`THIRD_PARTY_NOTICES.txt`](public/THIRD_PARTY_NOTICES.txt)。
+程式碼採 [MIT 授權](LICENSE)。第三方模型與套件各依其授權，見 [`shared/models/MANIFEST.md`](shared/models/MANIFEST.md) 與 [`THIRD_PARTY_NOTICES.txt`](shared/public/THIRD_PARTY_NOTICES.txt)。

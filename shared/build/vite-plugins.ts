@@ -33,13 +33,13 @@ export function requireSelfHostedAssets(ignoreFinderMetadata = false): Plugin {
     name: 'require-self-hosted-assets',
     apply: 'build',
     buildStart() {
-      const root = process.cwd();
+      const root = resolve(process.cwd(), 'shared');
       const entries = readAssetManifest(root);
       const problems = verifyAssets(root, entries);
       if (problems.length > 0) throw new Error(describeProblems(problems));
       const unlisted = findUnlistedAssets(root, entries)
         .filter((path) => !ignoreFinderMetadata || !path.endsWith('/.DS_Store'));
-      if (unlisted.length > 0) throw new Error(`public/ 內有未列入 models/MANIFEST.md 的模型或 wasm 檔，不可出貨：\n  ${unlisted.join('\n  ')}\n請刪除，或先補上來源、授權與 SHA-256。`);
+      if (unlisted.length > 0) throw new Error(`shared/public/ 內有未列入 shared/models/MANIFEST.md 的模型或 wasm 檔，不可出貨：\n  ${unlisted.join('\n  ')}\n請刪除，或先補上來源、授權與 SHA-256。`);
     },
   };
 }

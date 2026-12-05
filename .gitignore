@@ -22,8 +22,8 @@ dist-extension/
 *.local.png
 *.local.jpg
 # 大型模型與 wasm：不進版控，用 npm run assets 依 models/MANIFEST.md 下載並驗證 SHA-256
-public/models/
-public/ort/
+shared/public/models/
+shared/public/ort/
 *.download
 .vitest/
 
@@ -45,5 +45,8 @@ CLAUDE.md
 /scripts/*
 !/scripts/fetch-assets.ts
 !/scripts/download-asset.ts
-/src/README.md
+# 各形態的開發文件只留本機
+/extension/docs/
+/app/docs/
+/app/build/
 .ignore

@@ -1,6 +1,6 @@
 import './popup.css';
 import './consent.css';
-import { requiredElement } from '../ui/dom.ts';
+import { requiredElement } from '../shared/ui/dom.ts';
 import { CONSENT_KEY, onConsentRevoked, requireConsent } from './consent.ts';
 import type { Message, Reply } from './messages.ts';
 import { QUICK_LIMIT, quickMask, twoStep } from './quick-mask.ts';

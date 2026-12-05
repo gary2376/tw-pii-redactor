@@ -1,11 +1,11 @@
 import { mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describeProblems, readAssetManifest, sha256Of, verifyAssets } from '../src/build/asset-manifest.ts';
+import { describeProblems, readAssetManifest, sha256Of, verifyAssets } from '../shared/build/asset-manifest.ts';
 
 import { download } from './download-asset.ts';
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../shared');
 const checkOnly = process.argv.includes('--check');
 const entries = readAssetManifest(root);
 const MIB = 1024 * 1024;

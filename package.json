@@ -4,10 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "dev": "vite --config web/vite.config.ts",
+    "build": "tsc --noEmit && vite build --config web/vite.config.ts",
     "assets": "node --experimental-strip-types scripts/fetch-assets.ts",
-    "build:extension": "tsc --noEmit && vite build --config src/extension/vite.config.ts"
+    "build:extension": "tsc --noEmit && vite build --config extension/vite.config.ts"
   },
   "devDependencies": {
     "@types/chrome": "^0.3.9",

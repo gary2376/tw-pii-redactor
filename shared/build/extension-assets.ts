@@ -4,8 +4,9 @@ import { describeProblems, readAssetManifest, verifyAssets } from './asset-manif
 
 /** Only package files named by the manifest, plus the bundled notices. */
 export function extensionPublicAssets(project: string): { fileName: string; source: Uint8Array }[] {
-  const publicDir = resolve(project, 'public');
-  const paths = readAssetManifest(project).map((entry) => entry.path.slice('public/'.length));
+  const shared = resolve(project, 'shared');
+  const publicDir = resolve(shared, 'public');
+  const paths = readAssetManifest(shared).map((entry) => entry.path.slice('public/'.length));
   paths.push('THIRD_PARTY_NOTICES.txt');
   const extra = readdirSync(publicDir, { recursive: true, withFileTypes: true })
     .filter((entry) => !entry.isDirectory())
@@ -16,7 +17,7 @@ export function extensionPublicAssets(project: string): { fileName: string; sour
 }
 
 export function verifyExtensionAssets(project: string, output: string): void {
-  const entries = readAssetManifest(project).map((entry) => ({ ...entry, path: entry.path.slice('public/'.length) }));
+  const entries = readAssetManifest(resolve(project, 'shared')).map((entry) => ({ ...entry, path: entry.path.slice('public/'.length) }));
   const problems = verifyAssets(output, entries);
   if (problems.length > 0) throw new Error(describeProblems(problems));
 }

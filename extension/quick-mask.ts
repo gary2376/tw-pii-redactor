@@ -1,6 +1,6 @@
-import { detect } from '../core/detectors/index.ts';
-import { maskTextBySpans } from '../ui/mask.ts';
-import { piiTypeLabel } from '../ui/pii-labels.ts';
+import { detect } from '../shared/core/detectors/index.ts';
+import { maskTextBySpans } from '../shared/ui/mask.ts';
+import { piiTypeLabel } from '../shared/ui/pii-labels.ts';
 
 // ponytail: 小卡片與彈窗在主執行緒偵測，用長度上限代替 Worker 逾時（ADR 0034）；更長的交給工作區。
 export const QUICK_LIMIT = 20_000;

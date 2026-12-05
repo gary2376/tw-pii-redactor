@@ -1,15 +1,15 @@
 import { readFileSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { build, defineConfig, type Plugin } from 'vite';
-import { extensionPublicAssets, verifyExtensionAssets } from '../build/extension-assets.ts';
-import { assertNoExternalBuildUrls, requireSelfHostedAssets, selfHostedDependencyPlugin } from '../build/vite-plugins.ts';
+import { extensionPublicAssets, verifyExtensionAssets } from '../shared/build/extension-assets.ts';
+import { assertNoExternalBuildUrls, requireSelfHostedAssets, selfHostedDependencyPlugin } from '../shared/build/vite-plugins.ts';
 import { PRIVACY_POLICY_URL } from './privacy-policy.ts';
 
 // 擴充功能建置：npm run build:extension，輸出到 dist-extension/（在 chrome://extensions 載入這個資料夾）。
-// 模型與 wasm 與網頁版共用 public/。
+// 模型與 wasm 與網頁版共用 shared/public/。
 
 const here = import.meta.dirname;
-const project = resolve(here, '../..');
+const project = resolve(here, '..');
 const output = resolve(project, 'dist-extension');
 const manifest = readFileSync(resolve(here, 'manifest.json'), 'utf8');
 const { version } = JSON.parse(manifest) as { version: string };
@@ -25,7 +25,7 @@ function workspaceFromWebPage(): Plugin {
       order: 'pre',
       handler(html, context) {
         if (!context.filename.endsWith('workspace.html')) return html;
-        let page = readFileSync(resolve(project, 'src/web/index.html'), 'utf8');
+        let page = readFileSync(resolve(project, 'web/index.html'), 'utf8');
         const swap = (from: string, to: string): void => {
           if (!page.includes(from)) throw new Error(`網頁版 index.html 找不到「${from}」，擴充功能工作區無法產生`);
           page = page.replace(from, to);
@@ -80,7 +80,7 @@ function extensionFiles(): Plugin {
 
 export default defineConfig({
   root: here,
-  publicDir: resolve(project, 'public'),
+  publicDir: resolve(project, 'shared/public'),
   resolve: { conditions: ['onnxruntime-web-use-extern-wasm'] },
   worker: { plugins: () => [selfHostedDependencyPlugin()] },
   define: { __APP_VERSION__: JSON.stringify(version) },

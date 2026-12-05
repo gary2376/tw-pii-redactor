@@ -1,11 +1,11 @@
-import '../ui/styles.css';
+import '../shared/ui/styles.css';
 import './workspace.css';
 import './consent.css';
-import { requiredElement } from '../ui/dom.ts';
-import { initImageTool } from '../ui/image-tool.ts';
-import { initShortcuts } from '../ui/shortcuts.ts';
-import { initTabs } from '../ui/tabs.ts';
-import { initTextTool } from '../ui/text-tool.ts';
+import { requiredElement } from '../shared/ui/dom.ts';
+import { initImageTool } from '../shared/ui/image-tool.ts';
+import { initShortcuts } from '../shared/ui/shortcuts.ts';
+import { initTabs } from '../shared/ui/tabs.ts';
+import { initTextTool } from '../shared/ui/text-tool.ts';
 import { onConsentRevoked, requireConsent } from './consent.ts';
 import { CAPTURE_RETRY_MESSAGE, type Message, type Reply } from './messages.ts';
 

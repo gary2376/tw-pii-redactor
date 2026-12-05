@@ -18,6 +18,8 @@
 
 ## 取得檔案：`npm run assets`
 
+本檔的 `public/…` 與 `models/…` 路徑都以 `shared/` 為基準。
+
 `public/models/` 與 `public/ort/` 的大檔不進版控（`.gitignore`）。本表是唯一的清單：`scripts/fetch-assets.ts` 逐列讀取「`public/…` 路徑、SHA-256、來源網址」，缺檔或雜湊不符就從來源網址下載，下載後再驗 SHA-256，不符即刪除暫存檔並以非零狀態結束（不會留下未驗證的檔案）。`npm run assets -- --check` 只驗證不下載；`npm run build` 開始前會做同樣的檢查，缺檔或雜湊不符時中止並提示執行 `npm run assets`。新增或更新資產時，先用 `shasum -a 256` 算雜湊，再照同樣的列格式加入本表（路徑與來源網址要放在反引號內）。
 
 **嚴格檢查。** `models/assets.json`（`{ "version": 1, "paths": [...] }`）是明確的預期資產路徑集合，與本表交叉比對；`npm run assets`、`npm run build` 與測試都走同一個 `readAssetManifest`。下列任一情形直接失敗：本表解析出 0 列；本表解析出的路徑集合與 `assets.json` 不完全相同（缺少、多出或重複）；本文提到某個 `public/` 檔案路徑卻沒有被解析成資產列（例如格式略有出入的列）；`assets.json` 格式不合 schema 或為空。因此新增、移除或改名資產時，必須同時改本表與 `models/assets.json`。

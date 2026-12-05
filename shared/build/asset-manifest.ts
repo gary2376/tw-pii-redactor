@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
 export interface AssetEntry {
-  /** Relative to the project root, always under public/. */
+  /** Relative to shared/, always under public/. */
   path: string;
   sha256: string;
   url: string;
