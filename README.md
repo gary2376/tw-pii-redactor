@@ -33,6 +33,12 @@ npm run build             # 正式版輸出到 dist/，部署在網站根目錄
 
 離線使用需要正式版，且首次連線並完成快取後才可用。
 
+## Chrome 擴充功能
+
+已上架 Chrome 線上應用程式商店：[安裝「你看不到」](https://chromewebstore.google.com/detail/%E4%BD%A0%E7%9C%8B%E4%B8%8D%E5%88%B0%EF%BD%9C%E6%9C%AC%E6%A9%9F%E5%80%8B%E8%B3%87%E6%89%93%E7%A2%BC/hinmeaabcnimpbbppmjnamjpniboljga)
+
+在網頁上直接用右鍵遮蔽選取的文字或輸入框內容、截取目前畫面打碼，也可開側邊欄處理文字和圖片。一樣在自己的電腦上處理，不上傳。資料處理方式見[隱私權政策](PRIVACY.md)。
+
 ## iOS App
 
 需要 Xcode 與 iOS 17 以上。尚未上架。
